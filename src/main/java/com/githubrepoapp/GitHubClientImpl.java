@@ -37,9 +37,11 @@ class GitHubClientImpl implements GitHubClient {
             return Arrays.asList(response);
 
         } catch (HttpClientErrorException.NotFound e) {
-
             throw new UserNotFoundException(username);
+        } catch (HttpClientErrorException.Forbidden e) {
+        throw new GitHubRateLimitExceededException();
         }
+
     }
 
     @Override
@@ -47,15 +49,23 @@ class GitHubClientImpl implements GitHubClient {
             String owner,
             String repositoryName) {
 
-        GitHubBranchDTO[] response =
-                restClient.get()
-                        .uri("/repos/{owner}/{repo}/branches",
-                                owner,
-                                repositoryName)
-                        .retrieve()
-                        .body(GitHubBranchDTO[].class);
 
-        return Arrays.asList(response);
+        try {
+
+            GitHubBranchDTO[] response =
+                    restClient.get()
+                            .uri("/repos/{owner}/{repo}/branches",
+                                    owner,
+                                    repositoryName)
+                            .retrieve()
+                            .body(GitHubBranchDTO[].class);
+
+            return Arrays.asList(response);
+
+        } catch (HttpClientErrorException.Forbidden e) {
+
+            throw new GitHubRateLimitExceededException();
+        }
     }
 
 }

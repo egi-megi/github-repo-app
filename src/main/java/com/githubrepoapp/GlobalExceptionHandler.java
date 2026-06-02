@@ -20,4 +20,25 @@ class GlobalExceptionHandler {
                 ex.getMessage()
         );
     }
+
+    @ExceptionHandler(GitHubRateLimitExceededException.class)
+    @ResponseStatus(HttpStatus.TOO_MANY_REQUESTS)
+    ErrorResponse handleRateLimit(
+            GitHubRateLimitExceededException ex) {
+
+        return new ErrorResponse(
+                HttpStatus.TOO_MANY_REQUESTS.value(),
+                ex.getMessage()
+        );
+    }
+
+    @ExceptionHandler(Exception.class)
+    @ResponseStatus(HttpStatus.INTERNAL_SERVER_ERROR)
+    ErrorResponse handleUnexpected(Exception ex) {
+
+        return new ErrorResponse(
+                500,
+                "Unexpected server error"
+        );
+    }
 }
