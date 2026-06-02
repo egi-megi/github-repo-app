@@ -1,0 +1,25 @@
+# Gradle
+.gradle/
+build/
+
+# IntelliJ
+.idea/
+*.iml
+out/
+
+# macOS
+.DS_Store
+
+# Logs
+*.log
+
+# Environment
+.env
+
+# Java
+hs_err_pid*
+replay_pid*
+
+# Spring Boot
+application-local.properties
+application-secret.properties
